@@ -268,7 +268,8 @@ pub fn _unstable_internal_kmeans_bench() -> impl FnMut() {
 
     let lut = pal::gamma_lut(0.45455);
     let mut p = PalF::new();
-    for i in 0..=255 {
+    for i in 0..256u16 {
+        let i = i as u8;
         p.push(pal::f_pixel::from_rgba(&lut, RGBA::new(i | 7, i, i, 255)), PalPop::new(1.));
     }
 

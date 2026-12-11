@@ -485,7 +485,8 @@ fn alpha_test() {
 fn pal_test() {
     let mut p = PalF::new();
     let gamma = gamma_lut(0.45455);
-    for i in 0..=255u8 {
+    for i in 0..256u16 {
+        let i = i as u8;
         let rgba = RGBA::new(i, i, i, 100 + i / 2);
         p.push(f_pixel::from_rgba(&gamma, rgba), PalPop::new(1.));
         assert_eq!(i as usize + 1, p.len());
@@ -502,10 +503,11 @@ fn pal_test() {
     };
     p.init_int_palette(&mut int_pal, 0.45455, 0);
 
-    for i in 0..=255u8 {
-        let rgba = p.as_slice()[i as usize].to_rgb(0.45455);
-        assert_eq!(rgba, RGBA::new(i, i, i, 100 + i / 2));
-        assert_eq!(int_pal[i as usize], RGBA::new(i, i, i, 100 + i / 2));
+    for i in 0..256usize {
+        let rgba = p.as_slice()[i].to_rgb(0.45455);
+        let channel = i as u8;
+        assert_eq!(rgba, RGBA::new(channel, channel, channel, 100 + channel / 2));
+        assert_eq!(int_pal[i], RGBA::new(channel, channel, channel, 100 + channel / 2));
     }
 }
 
